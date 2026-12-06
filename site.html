@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hans' site</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #111;
+      color: #e5e5e5;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* INTRO SCREEN */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #111;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro h1 {
+      margin: 0 0 15px;
+      font-size: clamp(36px, 8vw, 58px);
+      letter-spacing: -3px;
+    }
+
+    .intro h1 span {
+      color: #777;
+    }
+
+    .intro-gif {
+      width: 100%;
+      max-width: 320px;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 5px 0 20px;
+    }
+
+    .intro p {
+      color: #888;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .enter-button {
+      padding: 13px 22px;
+      border: 1px solid #444;
+      border-radius: 7px;
+      background: #202020;
+      color: #eee;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .enter-button:hover {
+      background: #333;
+      border-color: #777;
+      transform: translateY(-3px);
+    }
+
+    .intro small {
+      position: absolute;
+      bottom: 25px;
+      color: #555;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+    }
+
+    /* PROFILE PAGE */
+
+    .site {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+    }
+
+    .site.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      padding: 48px;
+      background: #1b1b1b;
+      border: 1px solid #303030;
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h1 {
+      margin: 0 0 10px;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      color: #eee;
+    }
+
+    .card h1 span {
+      color: #777;
+    }
+
+    .subtitle {
+      margin: 0 0 30px;
+      color: #777;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+
+    .socials {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .socials a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: #222;
+      border: 1px solid #353535;
+      border-radius: 7px;
+      color: #ccc;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .socials a:hover {
+      background: #303030;
+      border-color: #666;
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .socials a span:last-child {
+      color: #777;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 30px;
+      }
+
+      .card h1 {
+        letter-spacing: -2px;
+      }
+
+      .intro-gif {
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND MUSIC -->
+
+  <audio id="backgroundMusic" preload="auto"loop>
+    <source src="videoplayback.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- INTRO SCREEN -->
+
+  <section class="intro" id="intro">
+
+    <h1>hans' site<span>.</span></h1>
+
+    <img
+      class="intro-gif"
+      src="https://i.pinimg.com/originals/53/27/94/532794fe8789248d296a2377569e66e5.gif"
+      alt="Welcome GIF"
+    >
+
+    <button class="enter-button" id="enterButton" onclick="enterSite()">
+      click here to get to know hans →
+    </button>
+
+    <small>WELCOME, INTERNET STRANGER.</small>
+
+  </section>
+
+  <!-- PROFILE PAGE -->
+
+  <main class="site" id="site">
+
+    <div class="card">
+
+      <h1>hans' site<span>.</span></h1>
+
+      <p class="subtitle">find me around the internet.</p>
+
+      <div class="socials">
+
+        <a href="https://letterboxd.com/hanthegreat/" target="_blank" rel="noopener noreferrer">
+          <span>↗ letterboxd</span>
+          <span>01</span>
+        </a>
+
+        <a href="https://tiktok.com/@hhhawns" target="_blank" rel="noopener noreferrer">
+          <span>↗ tiktok</span>
+          <span>02</span>
+        </a>
+
+        <a href="https://discord.com/users/954313283656089663" target="_blank" rel="noopener noreferrer">
+          <span>↗ discord</span>
+          <span>03</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    let entered = false;
+
+    function enterSite() {
+
+      if (entered) return;
+      entered = true;
+
+      const intro = document.getElementById("intro");
+      const site = document.getElementById("site");
+      const music = document.getElementById("backgroundMusic");
+      const button = document.getElementById("enterButton");
+
+      // Prevent repeated clicks
+      button.disabled = true;
+
+      // Start the music
+      music.volume = 0.7;
+
+      music.play().catch(error => {
+        console.log("Audio playback failed:", error);
+        button.disabled = false;
+        entered = false;
+      });
+
+      // Hide introduction
+      intro.classList.add("hide");
+
+      // Show profile page
+      setTimeout(() => {
+        site.classList.add("show");
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
